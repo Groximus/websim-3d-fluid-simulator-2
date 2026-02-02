@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D Fluid Simulator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://esm.sh/three@0.160.0",
+        "three/addons/controls/OrbitControls.js": "https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+
+    <div id="ui-root">
+      <div id="top-bar">
+        <div id="sim-controls">
+          <button id="play-pause-btn" class="primary">Start</button>
+          <button id="step-btn">Step</button>
+          <label class="inline-control">
+            <span>Speed</span>
+            <input id="speed-slider" type="range" min="0.1" max="3" step="0.1" value="1" />
+          </label>
+        </div>
+
+        <div id="material-controls">
+          <span class="section-label">Material</span>
+          <button data-material="water" class="material-btn active">Water</button>
+          <button data-material="oil" class="material-btn">Oil</button>
+          <button data-material="sand" class="material-btn">Sand</button>
+          <button data-material="smoke" class="material-btn">Smoke</button>
+          <label class="inline-control">
+            <span>Rate</span>
+            <input id="spawn-rate" type="range" min="10" max="400" step="10" value="150" />
+          </label>
+        </div>
+      </div>
+
+      <div id="bottom-bar">
+        <div id="stats-panel">
+          <span id="particle-count-label">Particles: <strong id="particle-count">0</strong></span>
+          <span id="fps-label">FPS: <strong id="fps">0</strong></span>
+        </div>
+        <div id="camera-help">
+          <div class="help-line"><strong>Camera</strong> • Drag: orbit • Pinch / scroll: zoom • Two-finger drag / right-drag: pan</div>
+          <div class="help-line"><strong>Fluid</strong> • Tap / click in box: add selected material</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
